@@ -1,0 +1,14 @@
+data:
+  size: 24
+  rank: 4
+  noise_std: 0.02
+  train_ratio: 0.8
+train:
+  epochs: 60
+  batch_size: 256
+  learning_rate: 0.001
+  seed: 7
+model:
+  name: factorized
+  hidden_dim: 64
+  rank: 8
