@@ -20,7 +20,6 @@ class TensorRegressionDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
         return self.coordinates[idx], self.targets[idx]
 
 
-
 def generate_low_rank_tensor(
     size: int,
     rank: int,
@@ -39,7 +38,9 @@ def generate_low_rank_tensor(
 
 def tensor_to_samples(tensor: npt.NDArray[np.float32]) -> tuple[torch.Tensor, torch.Tensor]:
     size = tensor.shape[0]
-    grid = np.stack(np.meshgrid(np.arange(size), np.arange(size), np.arange(size), indexing="ij"), axis=-1)
+    grid = np.stack(
+        np.meshgrid(np.arange(size), np.arange(size), np.arange(size), indexing="ij"), axis=-1
+    )
     coords = grid.reshape(-1, 3).astype(np.float32)
     coords /= float(size - 1)
     targets = tensor.reshape(-1, 1)
